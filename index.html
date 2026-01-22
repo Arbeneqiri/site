@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOME GAMES | Premier Hospitality & Dining Greece</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --greek-blue: #005bae;
+            --marble-white: #f9f9f9;
+            --deep-slate: #1a1a1a;
+            --gold-leaf: #c5a059;
+            --text-gray: #4a4a4a;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Raleway', sans-serif; background-color: var(--marble-white); color: var(--deep-slate); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 2px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+        /* 1. HERO SCREEN - THE THRESHOLD */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            background: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.4)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        .hero-inner { width: 100%; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; letter-spacing: 4px; font-weight: 300; color: var(--gold-leaf); }
+
+        /* SECTION UTILS */
+        section { padding: 120px 0; }
+        .tagline { color: var(--greek-blue); font-weight: 700; font-size: 0.8rem; letter-spacing: 5px; display: block; margin-bottom: 20px; text-align: center; }
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 60px; position: relative; }
+        .section-title::after { content: ""; display: block; width: 50px; height: 2px; background: var(--gold-leaf); margin: 20px auto 0; }
+
+        /* 2. ABOUT US - THE LEGACY */
+        .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text h2 { text-align: left; margin-bottom: 30px; }
+        .about-text p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 25px; }
+
+        /* 3. SERVICES - THE EXPERIENCE */
+        .services { background: #fff; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { padding: 50px; background: var(--marble-white); border: 1px solid #eee; transition: var(--transition); text-align: center; }
+        .service-card:hover { border-color: var(--gold-leaf); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .service-card h3 { margin-bottom: 20px; font-size: 1.4rem; color: var(--greek-blue); }
+
+        /* 4. THE DOME ADVANTAGE - WHY CHOOSE US */
+        .advantage { background: var(--deep-slate); color: white; }
+        .advantage .section-title { color: white; }
+        .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+        .adv-item h3 { color: var(--gold-leaf); margin-bottom: 15px; font-size: 1.2rem; }
+        .adv-item p { font-weight: 300; opacity: 0.8; font-size: 0.95rem; }
+
+        /* 5. OUR PROCESS - THE GREEK HOSPITALITY */
+        .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; text-align: center; }
+        .step { position: relative; }
+        .step-num { font-size: 4rem; font-family: 'Cinzel'; color: #eee; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); z-index: -1; }
+        .step h3 { font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; }
+
+        /* 6. CONTACT FORM - THE INVITATION */
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-size: 0.7rem; font-weight: 700; margin-bottom: 10px; letter-spacing: 2px; }
+        .form-control { width: 100%; padding: 15px; border: 1px solid #ddd; background: transparent; font-family: inherit; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--greek-blue); }
+        .submit-btn { padding: 18px 45px; background: var(--greek-blue); color: white; border: none; font-family: 'Cinzel'; cursor: pointer; transition: var(--transition); width: 100%; letter-spacing: 2px; }
+        .submit-btn:hover { background: var(--deep-slate); }
+
+        /* 7. CONTACTS - GLOBAL FOOTER */
+        footer { padding: 100px 0 50px; background: #0c0c0c; color: #888; border-top: 4px solid var(--greek-blue); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; }
+        .footer-brand h2 { color: white; font-size: 2rem; margin-bottom: 15px; }
+        .footer-info p { margin-bottom: 12px; font-size: 1rem; }
+        .footer-info strong { color: var(--gold-leaf); text-transform: uppercase; font-size: 0.8rem; display: block; margin-bottom: 5px; }
+        .copyright { margin-top: 80px; text-align: center; font-size: 0.75rem; border-top: 1px solid #222; padding-top: 40px; }
+
+        @media (max-width: 992px) {
+            .about-wrap, .adv-grid, .process-steps, .contact-wrap, .footer-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <h1>The Art of Greek Hospitality</h1>
+            <p>Elegance in Every Pour, Distinction in Every Dish</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="about-wrap">
+                <div class="about-text">
+                    <span class="tagline">The Identity</span>
+                    <h2 class="section-title">The Standard of Excellence in Kallithea</h2>
+                    <p>Located in the historic heart of Kallithea, Greece, DOME GAMES SOLE SHAREHOLDER CO. P.C. stands as a premier destination in the Accommodation and Food Services sector. Under the visionary leadership of Key Principal Arben Zeqiri, we redefine the modern social experience.</p>
+                    <p>We specialize in the meticulous craft of food and beverage services, operating within the elite "Drinking Places (Alcoholic Beverages)" industry. Our establishment at Sapfous 122 serves as a beacon for those seeking refined atmosphere and impeccable service in the Sterea Ellada region.</p>
+                    <p>With a commitment to the highest industry standards, our firm balances authentic Mediterranean warmth with professional administrative precision.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1000" alt="Refined Lounge" style="width:100%; border: 1px solid var(--gold-leaf); padding: 15px; background: white;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <span class="tagline">Our Craft</span>
+            <h2 class="section-title">Immersive Hospitality Solutions</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Elite Beverage Service</h3>
+                    <p>Specializing in the "Drinking Places" sector, we curate a world-class selection of alcoholic beverages. Our mixology and service standards reflect the prestigious Sterea Ellada and Evoia standards.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Gourmet Food Services</h3>
+                    <p>Operating within the broader Food Services and Drinking Places industry, we provide dining experiences that harmonize with our sophisticated beverage offerings.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Specialized Accommodation</h3>
+                    <p>As part of the Accommodation and Food Services sector, we integrate social atmosphere with a commitment to professional guest management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantage">
+        <div class="container">
+            <span class="tagline" style="color: white; opacity: 0.6;">The Distinction</span>
+            <h2 class="section-title">The Dome Games Advantage</h2>
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h3>Prime Kallithea Location</h3>
+                    <p>Our headquarters at Sapfous 122, 17675, puts us at the epicenter of Greece's thriving hospitality landscape.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Principal-Led Quality</h3>
+                    <p>Arben Zeqiri personally oversees the operational integrity and guest satisfaction protocols of our firm.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Regional Expertise</h3>
+                    <p>We leverage deep knowledge of the Sterea Ellada and Evoia hospitality markets to provide authentic experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="tagline">Our Workflow</span>
+            <h2 class="section-title">The Greek Hospitality Cycle</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <span class="step-num">I</span>
+                    <h3>The Welcome</h3>
+                    <p>We begin every guest interaction with traditional Mediterranean warmth and professional efficiency.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">II</span>
+                    <h3>Curated Service</h3>
+                    <p>Every pour and every plate is delivered according to our rigorous Food and Beverage Service standards.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">III</span>
+                    <h3>Legacy Connection</h3>
+                    <p>We ensure every visit contributes to the lasting reputation of Dome Games in the Kallithea region.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--marble-white);">
+        <div class="container">
+            <div class="contact-wrap">
+                <div>
+                    <span class="tagline" style="text-align: left;">Inquiries</span>
+                    <h2 class="section-title" style="text-align: left;">Plan Your Experience</h2>
+                    <p>Reach out to our Kallithea office to discuss reservations, event partnerships, or hospitality consulting services.</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>FULL NAME</label>
+                            <input type="text" class="form-control" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>BUSINESS EMAIL</label>
+                            <input type="email" class="form-control" placeholder="info@domegamessoleshareholder.pro">
+                        </div>
+                        <div class="form-group">
+                            <label>ENQUIRY TYPE</label>
+                            <textarea class="form-control" rows="4" placeholder="How can we assist you?"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>DOME GAMES</h2>
+                    <p>Greece's Signature Social Destination.</p>
+                </div>
+                <div class="footer-info">
+                    <p><strong>Address:</strong> Sapfous 122 17675, Kallithea, Sterea Ellada and Evoia, Greece</p>
+                    <p><strong>Primary Inquiries:</strong> info@domegamessoleshareholder.pro</p>
+                    <p><strong>Support:</strong> info@domegamessoleshareholder.pro</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 DOME GAMES SOLE SHAREHOLDER CO. P.C. All Rights Reserved. Key Principal: Arben Zeqiri.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
